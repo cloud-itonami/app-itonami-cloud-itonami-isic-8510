@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-851-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic8510",
+  "ontologySha256": "71b02ec6bf46252618c1ba3ad3a83f6989be665556b029c2e65721ea0e75e6de",
+  "ontologyMetadataSha256": "3306bf48c87205ee99b96ebd838c56a6173a212aaea3b91da8dd04faa24d02fe",
+  "sdkTreeSha256": "39f580c9267feb55bc7e50b98d891a0ae618cc49e7e317d1a04f810936be7063",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "a2c6d119a81db98f0ad5e969b73dfb09960f52af8b9e5c67bcb9112cc3616e73"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "e65bb36e1dcee1e731b78e6ee07911aceeab42832077bf45e91fc07f39c567d3"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "43a69154f883e1fd87b8900a08ead0180cc3141d77fdd5e2450aae908e689ac7"
+    },
+    {
+      "path": "sdk/ontology/actions/approveShoukokuKentei.ts",
+      "sha256": "03b425685450af365a0eb06999d21be2811024738f54147664f14afe386e647c"
+    },
+    {
+      "path": "sdk/ontology/actions/finalizeShuzokuPromotion.ts",
+      "sha256": "21e1aff6b7b56133fbb6a84f3c2358791a8a4e7cdcf63863197210dee4ccdf12"
+    },
+    {
+      "path": "sdk/ontology/actions/initiateKyoukanShinsa.ts",
+      "sha256": "532c36603c2bf3dd4924c7d047804c8cdff9e513c6d0be013f2dfca7090e5f87"
+    },
+    {
+      "path": "sdk/ontology/actions/registerGakuseiIntake.ts",
+      "sha256": "592601fa4ab21a6427a448fc78bb0899261aac47b461e3f30593dd02455681a3"
+    },
+    {
+      "path": "sdk/ontology/actions/resolveSafeguardingKiroku.ts",
+      "sha256": "2287d22e50a3c145fc334f0d0ddfd75036ddf42c8131b3805d6fc523d49c1bfe"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "d76b911487e9ed17554ec03a5df912afa89021cc18caf70260564063b03f3bef"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "f9e3c722c17741d553548a023fb8cda32d8b4fe667ae0d7b83b52d1017197d96"
+    },
+    {
+      "path": "sdk/ontology/objects/GakuseiIntakeRecord.ts",
+      "sha256": "7da1f9457dce02127c9df5e0fd7b6927e89a2aa84c0eacbd3e305ce7b2a98f05"
+    },
+    {
+      "path": "sdk/ontology/objects/KyoukanShinsaRecord.ts",
+      "sha256": "9b1993e68f1fa75a6e10a78cf1117bbc2359053fce41fc2c1598a69a2612428e"
+    },
+    {
+      "path": "sdk/ontology/objects/SafeguardingKiroku.ts",
+      "sha256": "cb7a6c96ff2a64028f8470883088a38e4ebbd529699da0862b6e2a3db73ed638"
+    },
+    {
+      "path": "sdk/ontology/objects/SchoolOperatorProfile.ts",
+      "sha256": "262ac9aa31298b3c97df911ac6647c9df412e4f34e1a386e8173ad35abb51778"
+    },
+    {
+      "path": "sdk/ontology/objects/ShoukokuKenteiRecord.ts",
+      "sha256": "c09e217cf45f4bd001721b90258463760dafc882dac5b9a0d7f505dbe0d7d02d"
+    },
+    {
+      "path": "sdk/ontology/objects/ShoukokuShuzokuRecord.ts",
+      "sha256": "4c7d876234fd11460de6b8001208baeee370fb5b44c0f24c1a6f28450645c723"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
