@@ -1,7 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
   defineLink,
   defineObject,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -29,295 +34,327 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-// Governance shell: west-manifest gov/DomainGovernedArtifact from ./governance-core.mts (codex:awai-network-oac-wave4),
-// instead of a per-repository copy.
-import {
-  domainGovernedArtifact,
-  governedInterfaceMapping,
-  sptEgressPermitted,
-  sptExecutionMode,
-  sptGovernanceStatus,
-  sptValidationDigest,
-} from "./governance-core.mts";
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
+  apiName: "validationDigest",
+  packageName: "gov",
+  typeHint: "string",
+});
+export const sptExecutionMode = importSharedPropertyType({
+  apiName: "executionMode",
+  packageName: "gov",
+  typeHint: "string",
+});
+export const sptEgressPermitted = importSharedPropertyType({
+  apiName: "egressPermitted",
+  packageName: "gov",
+  typeHint: "boolean",
+});
+export const sptGovernanceStatus = importSharedPropertyType({
+  apiName: "governanceStatus",
+  packageName: "gov",
+  typeHint: "string",
+});
 
-export { domainGovernedArtifact, sptEgressPermitted, sptExecutionMode, sptGovernanceStatus, sptValidationDigest };
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
+  },
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
 
-const interfaceMapping = governedInterfaceMapping;
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
 
-export const objGakuseiIntakeRecord = defineObject({
-  apiName: "GakuseiIntakeRecord",
-  displayName: "Student Intake Record",
-  pluralDisplayName: "Student Intake Records",
-  description: "A student enrollment record for a pre-primary or primary school, tracking admission eligibility, guardian consent, and jurisdictional compliance.",
-  primaryKeyPropertyApiName: "gakuseiId",
-  titlePropertyApiName: "gakuseiId",
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.BunruiTaikeiScheme",
+  displayName: "Bunrui Taikei Scheme",
+  pluralDisplayName: "Bunrui Taikei Schemes",
+  primaryKeyPropertyApiName: "schemeId",
+  titlePropertyApiName: "schemeId",
+  properties: [
+    { apiName: "schemeId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+const interfaceMapping = [
+  {
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
+    propertyMapping: [
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
+    ],
+  },
+];
+
+export const objIsic8510SchemeEntry = defineObject({
+  apiName: "Isic8510SchemeEntry",
+  displayName: "ISIC-8510 Scheme Entry",
+  pluralDisplayName: "ISIC-8510 Scheme Entrys",
+  description: "Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (ISIC-8510).",
+  primaryKeyPropertyApiName: "schemeEntryId",
+  titlePropertyApiName: "schemeEntryId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    gakuseiId: str(),
-    gakuseiMei: str(),
-    gakuseiKikaku: str(),
-    hoigoDoushi: bool(),
-    shuushokushaId: str(),
-    intakeTimestamp: ts(),
-    shuzokuId: str(),
-    safeguardingId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    schemeEntryId: str(),
+    schemeCode: str(),
+    canonicalParentScheme: str(),
+    codebookDigest: str(),
+    revisionLabel: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objKyoukanShinsaRecord = defineObject({
-  apiName: "KyoukanShinsaRecord",
-  displayName: "Staff Background-Check Screening",
-  pluralDisplayName: "Staff Background-Check Screenings",
-  description: "A background-check screening record for school staff, covering qualification verification, criminal-history screening, and safeguarding clearance.",
-  primaryKeyPropertyApiName: "kyoukanId",
-  titlePropertyApiName: "kyoukanId",
+export const objIsic8510ConceptNode = defineObject({
+  apiName: "Isic8510ConceptNode",
+  displayName: "ISIC-8510 Concept Node",
+  pluralDisplayName: "ISIC-8510 Concept Nodes",
+  description: "Deterministic classification node implementing oac.SangyoKeizaiBunrui.",
+  primaryKeyPropertyApiName: "conceptNodeId",
+  titlePropertyApiName: "conceptNodeId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    kyoukanId: str(),
-    kyoukanMei: str(),
-    shikakuLevel: str(),
-    kibouShinsaTsuka: bool(),
-    goyouStatus: bool(),
-    shinsaTimestamp: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    conceptNodeId: str(),
+    classificationCode: str(),
+    canonicalLabel: str(),
+    hierarchyDepth: int(),
+    parentConceptCode: str(),
+    schemeEntryId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objShoukokuKenteiRecord = defineObject({
-  apiName: "ShoukokuKenteiRecord",
-  displayName: "Jurisdiction Assessment Record",
-  pluralDisplayName: "Jurisdiction Assessment Records",
-  description: "A jurisdictional compliance assessment for a school operator, verifying licensing, regulatory standing, and ISIC 8510 classification alignment.",
-  primaryKeyPropertyApiName: "shoukokuId",
-  titlePropertyApiName: "shoukokuId",
+export const objIsic8510CrosswalkEdge = defineObject({
+  apiName: "Isic8510CrosswalkEdge",
+  displayName: "ISIC-8510 Crosswalk Edge",
+  pluralDisplayName: "ISIC-8510 Crosswalk Edges",
+  description: "Deterministic typed crosswalk link connecting ISIC-8510 concepts to external registries.",
+  primaryKeyPropertyApiName: "crosswalkEdgeId",
+  titlePropertyApiName: "crosswalkEdgeId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    shoukokuId: str(),
-    shoukokuKubun: str(),
-    kyokaBangou: str(),
-    isicKubun: str(),
-    goyouKyoka: bool(),
-    kenteiTimestamp: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    crosswalkEdgeId: str(),
+    targetSchemeCode: str(),
+    targetConceptCode: str(),
+    mappingRelation: str(),
+    conceptNodeId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objShoukokuShuzokuRecord = defineObject({
-  apiName: "ShoukokuShuzokuRecord",
-  displayName: "Promotion Finalization Record",
-  pluralDisplayName: "Promotion Finalization Records",
-  description: "A student promotion record tracking grade advancement decisions, curriculum alignment, and safeguarding review completion.",
-  primaryKeyPropertyApiName: "shuzokuId",
-  titlePropertyApiName: "shuzokuId",
+export const objIsic8510Receipt = defineObject({
+  apiName: "Isic8510Receipt",
+  displayName: "ISIC-8510 Yataverse Receipt",
+  pluralDisplayName: "ISIC-8510 Yataverse Receipts",
+  description: "Content-addressed CARv2 / B2 persistence receipt for ISIC-8510.",
+  primaryKeyPropertyApiName: "receiptId",
+  titlePropertyApiName: "receiptId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    shuzokuId: str(),
-    gakuseiId: str(),
-    genNenkyuu: int(),
-    shoukokuNenkyuu: int(),
-    goyouShoukoku: bool(),
-    shuzokuTimestamp: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    receiptId: str(),
+    rootCid: str(),
+    storageBackend: str(),
+    verifiedAt: ts(),
+    schemeEntryId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objSafeguardingKiroku = defineObject({
-  apiName: "SafeguardingKiroku",
-  displayName: "Safeguarding Record",
-  pluralDisplayName: "Safeguarding Records",
-  description: "A safeguarding incident or review record ensuring child protection compliance across the school's operations.",
-  primaryKeyPropertyApiName: "safeguardingId",
-  titlePropertyApiName: "safeguardingId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    safeguardingId: str(),
-    gakuseiId: str(),
-    jijouKubun: str(),
-    shinsuTsuu: int(),
-    shoriStatus: bool(),
-    kairoTimestamp: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objSchoolOperatorProfile = defineObject({
-  apiName: "SchoolOperatorProfile",
-  displayName: "School Operator Profile",
-  pluralDisplayName: "School Operator Profiles",
-  description: "The licensed school operator entity that governs intake, screening, promotion, and safeguarding workflows under ISIC 8510.",
-  primaryKeyPropertyApiName: "operatorId",
-  titlePropertyApiName: "operatorId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    operatorId: str(),
-    operatorMei: str(),
-    shoukokuId: str(),
-    isicKubun: str(),
-    katsudouStatus: bool(),
-    tourokuTimestamp: ts(),
-    gakuseiId: str(),
-    kyoukanId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const linkGakuseiIntakeBelongsToOperator = defineLink({
-  apiName: "gakuseiIntakeBelongsToOperator",
+export const linkSchemeToConceptNodes = defineLink({
+  apiName: "schemeToConceptNodes",
   one: {
-    object: objGakuseiIntakeRecord,
+    object: objIsic8510SchemeEntry,
     metadata: {
-      apiName: "intakeRecords",
-      displayName: "intakeRecords",
-      pluralDisplayName: "intakeRecords",
+      apiName: "conceptNodes",
+      displayName: "conceptNodes",
+      pluralDisplayName: "conceptNodes",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objSchoolOperatorProfile,
+    object: objIsic8510ConceptNode,
     metadata: {
-      apiName: "operatorProfile",
-      displayName: "operatorProfile",
-      pluralDisplayName: "operatorProfile",
+      apiName: "schemeEntry",
+      displayName: "schemeEntry",
+      pluralDisplayName: "schemeEntry",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "gakuseiId",
+  manyForeignKeyProperty: "schemeEntryId",
 });
 
-export const linkKyoukanShinsaBelongsToOperator = defineLink({
-  apiName: "kyoukanShinsaBelongsToOperator",
+export const linkConceptToCrosswalkEdges = defineLink({
+  apiName: "conceptToCrosswalkEdges",
   one: {
-    object: objKyoukanShinsaRecord,
+    object: objIsic8510ConceptNode,
     metadata: {
-      apiName: "shinsaRecords",
-      displayName: "shinsaRecords",
-      pluralDisplayName: "shinsaRecords",
+      apiName: "crosswalkEdges",
+      displayName: "crosswalkEdges",
+      pluralDisplayName: "crosswalkEdges",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objSchoolOperatorProfile,
+    object: objIsic8510CrosswalkEdge,
     metadata: {
-      apiName: "operatorProfileRef2",
-      displayName: "operatorProfileRef2",
-      pluralDisplayName: "operatorProfileRef2",
+      apiName: "sourceConcept",
+      displayName: "sourceConcept",
+      pluralDisplayName: "sourceConcept",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "kyoukanId",
+  manyForeignKeyProperty: "conceptNodeId",
 });
 
-export const linkShoukokuKenteiGovernsOperator = defineLink({
-  apiName: "shoukokuKenteiGovernsOperator",
+export const linkSchemeToReceipts = defineLink({
+  apiName: "schemeToReceipts",
   one: {
-    object: objShoukokuKenteiRecord,
+    object: objIsic8510SchemeEntry,
     metadata: {
-      apiName: "kenteiRecords",
-      displayName: "kenteiRecords",
-      pluralDisplayName: "kenteiRecords",
+      apiName: "persistenceReceipts",
+      displayName: "persistenceReceipts",
+      pluralDisplayName: "persistenceReceipts",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objSchoolOperatorProfile,
+    object: objIsic8510Receipt,
     metadata: {
-      apiName: "operatorProfileRef3",
-      displayName: "operatorProfileRef3",
-      pluralDisplayName: "operatorProfileRef3",
+      apiName: "schemeEntry",
+      displayName: "schemeEntry",
+      pluralDisplayName: "schemeEntry",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "shoukokuId",
+  manyForeignKeyProperty: "schemeEntryId",
 });
 
-export const linkShuzokuRecordReferencesIntake = defineLink({
-  apiName: "shuzokuRecordReferencesIntake",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "isic8510ToRepositoryAnchor",
   one: {
-    object: objShoukokuShuzokuRecord,
+    object: extRepositoryAnchor as unknown as ObjectType,
     metadata: {
-      apiName: "shuzokuRecords",
-      displayName: "shuzokuRecords",
-      pluralDisplayName: "shuzokuRecords",
+      apiName: "isic8510GovernedRecords",
+      displayName: "isic8510GovernedRecords",
+      pluralDisplayName: "isic8510GovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objGakuseiIntakeRecord,
+    object: objIsic8510SchemeEntry,
     metadata: {
-      apiName: "intakeRecord",
-      displayName: "intakeRecord",
-      pluralDisplayName: "intakeRecord",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "shuzokuId",
+  manyForeignKeyProperty: "repositoryAnchorId",
 });
 
-export const linkSafeguardingRecordReferencesIntake = defineLink({
-  apiName: "safeguardingRecordReferencesIntake",
+export const linkToCanonicalParent = defineLink({
+  apiName: "isic8510ToCanonicalParent",
   one: {
-    object: objSafeguardingKiroku,
+    object: extCanonicalParent as unknown as ObjectType,
     metadata: {
-      apiName: "safeguardingRecords",
-      displayName: "safeguardingRecords",
-      pluralDisplayName: "safeguardingRecords",
+      apiName: "isic8510SchemeItems",
+      displayName: "isic8510SchemeItems",
+      pluralDisplayName: "isic8510SchemeItems",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objGakuseiIntakeRecord,
+    object: objIsic8510SchemeEntry,
     metadata: {
-      apiName: "intakeRecordRef5",
-      displayName: "intakeRecordRef5",
-      pluralDisplayName: "intakeRecordRef5",
+      apiName: "canonicalScheme",
+      displayName: "canonicalScheme",
+      pluralDisplayName: "canonicalScheme",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "safeguardingId",
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
-export const actionRegisterGakuseiIntake = defineCreateObjectAction({
-  objectType: objGakuseiIntakeRecord,
-  apiName: "register-gakusei-intake",
-  displayName: "Register Student Intake",
-  description: "Creates a new student intake record, validates guardian consent, and links the student to the school operator profile.",
+export const actionConfirmTaxonomyScheme = defineCreateObjectAction({
+  objectType: objIsic8510SchemeEntry,
+  apiName: "confirm-taxonomy-scheme",
+  displayName: "Confirm Taxonomy Scheme",
+  description: "Confirm ISIC-8510 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.",
   status: "active",
   parameterConfiguration: {
-    gakuseiId: reqStr(),
-    gakuseiMei: reqStr(),
-    gakuseiKikaku: reqStr(),
-    hoigoDoushi: reqBool(),
+    schemeEntryId: reqStr(),
+    schemeCode: reqStr(),
+    canonicalParentScheme: reqStr(),
+    codebookDigest: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -326,17 +363,17 @@ export const actionRegisterGakuseiIntake = defineCreateObjectAction({
   },
 });
 
-export const actionInitiateKyoukanShinsa = defineCreateObjectAction({
-  objectType: objKyoukanShinsaRecord,
-  apiName: "initiate-kyoukan-shinsa",
-  displayName: "Initiate Staff Background Check",
-  description: "Opens a background-check screening for a staff member, triggering qualification verification and safeguarding clearance workflows.",
+export const actionRegisterConceptNode = defineCreateObjectAction({
+  objectType: objIsic8510ConceptNode,
+  apiName: "register-concept-node",
+  displayName: "Register Concept Node",
+  description: "Deterministically register a ISIC-8510 concept node from the official codebook.",
   status: "active",
   parameterConfiguration: {
-    kyoukanId: reqStr(),
-    kyoukanMei: reqStr(),
-    shikakuLevel: reqStr(),
-    kibouShinsaTsuka: reqBool(),
+    conceptNodeId: reqStr(),
+    classificationCode: reqStr(),
+    canonicalLabel: reqStr(),
+    hierarchyDepth: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -345,55 +382,17 @@ export const actionInitiateKyoukanShinsa = defineCreateObjectAction({
   },
 });
 
-export const actionApproveShoukokuKentei = defineCreateObjectAction({
-  objectType: objShoukokuKenteiRecord,
-  apiName: "approve-shoukoku-kentei",
-  displayName: "Approve Jurisdiction Assessment",
-  description: "Finalizes a jurisdictional compliance assessment, confirming the operator's licensing and ISIC 8510 classification alignment.",
+export const actionRecordCrosswalkEdge = defineCreateObjectAction({
+  objectType: objIsic8510CrosswalkEdge,
+  apiName: "record-crosswalk-edge",
+  displayName: "Record Crosswalk Edge",
+  description: "Record a verified crosswalk edge from ISIC-8510.",
   status: "active",
   parameterConfiguration: {
-    shoukokuId: reqStr(),
-    shoukokuKubun: reqStr(),
-    kyokaBangou: reqStr(),
-    isicKubun: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionFinalizeShuzokuPromotion = defineCreateObjectAction({
-  objectType: objShoukokuShuzokuRecord,
-  apiName: "finalize-shuzoku-promotion",
-  displayName: "Finalize Student Promotion",
-  description: "Completes the promotion decision for a student, verifying curriculum alignment and safeguarding review status before advancing grade.",
-  status: "active",
-  parameterConfiguration: {
-    shuzokuId: reqStr(),
-    gakuseiId: reqStr(),
-    genNenkyuu: reqInt(),
-    shoukokuNenkyuu: reqInt(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionResolveSafeguardingKiroku = defineCreateObjectAction({
-  objectType: objSafeguardingKiroku,
-  apiName: "resolve-safeguarding-kiroku",
-  displayName: "Resolve Safeguarding Record",
-  description: "Marks a safeguarding incident or review as resolved, closing the compliance loop and updating the student's safeguarding status.",
-  status: "active",
-  parameterConfiguration: {
-    safeguardingId: reqStr(),
-    gakuseiId: reqStr(),
-    jijouKubun: reqStr(),
-    shinsuTsuu: reqInt(),
+    crosswalkEdgeId: reqStr(),
+    targetSchemeCode: reqStr(),
+    targetConceptCode: reqStr(),
+    mappingRelation: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
