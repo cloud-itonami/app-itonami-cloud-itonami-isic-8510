@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { GakuseiIntakeRecord } from './GakuseiIntakeRecord.js';
+import type { Isic8510SchemeEntry } from './Isic8510SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,26 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace SafeguardingKiroku {
+export namespace Isic8510Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
-    | 'gakuseiId'
     | 'governanceStatus'
-    | 'jijouKubun'
-    | 'kairoTimestamp'
-    | 'safeguardingId'
-    | 'shinsuTsuu'
-    | 'shoriStatus'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly safeguardingRecords: GakuseiIntakeRecord.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic8510SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,45 +64,45 @@ export namespace SafeguardingKiroku {
     /**
      *   property status: active
      *
-     *   display name: 'GakuseiId'
-     */
-    readonly gakuseiId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'JijouKubun'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly jijouKubun: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'KairoTimestamp'
+     *   display name: 'ReceiptId'
      */
-    readonly kairoTimestamp: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'SafeguardingId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly safeguardingId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShinsuTsuu'
+     *   display name: 'RootCid'
      */
-    readonly shinsuTsuu: $PropType['integer'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShoriStatus'
+     *   display name: 'SchemeEntryId'
      */
-    readonly shoriStatus: $PropType['boolean'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,44 @@ export namespace SafeguardingKiroku {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<SafeguardingKiroku, SafeguardingKiroku.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic8510Receipt, Isic8510Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SafeguardingKiroku.Props = keyof SafeguardingKiroku.Props,
-  > = $Osdk.Instance<SafeguardingKiroku, OPTIONS, K>;
+    K extends keyof Isic8510Receipt.Props = keyof Isic8510Receipt.Props,
+  > = $Osdk.Instance<Isic8510Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SafeguardingKiroku.Props = keyof SafeguardingKiroku.Props,
+    K extends keyof Isic8510Receipt.Props = keyof Isic8510Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface SafeguardingKiroku extends $ObjectTypeDefinition {
+export interface Isic8510Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'SafeguardingKiroku';
-  primaryKeyApiName: 'safeguardingId';
+  apiName: 'Isic8510Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: SafeguardingKiroku.ObjectSet;
-    props: SafeguardingKiroku.Props;
-    linksType: SafeguardingKiroku.Links;
-    strictProps: SafeguardingKiroku.StrictProps;
-    requiredProps: 'safeguardingId';
-    apiName: 'SafeguardingKiroku';
-    description: "A safeguarding incident or review record ensuring child protection compliance across the school's operations.";
-    displayName: 'Safeguarding Record';
+    objectSet: Isic8510Receipt.ObjectSet;
+    props: Isic8510Receipt.Props;
+    linksType: Isic8510Receipt.Links;
+    strictProps: Isic8510Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic8510Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-8510.';
+    displayName: 'ISIC-8510 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,18 +160,24 @@ export interface SafeguardingKiroku extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      safeguardingRecords: $ObjectMetadata.Link<GakuseiIntakeRecord, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic8510SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'safeguardingId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,45 +199,45 @@ export interface SafeguardingKiroku extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GakuseiId'
-       */
-      gakuseiId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'JijouKubun'
+       *   display name: 'OntologyVerificationState'
        */
-      jijouKubun: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'KairoTimestamp'
+       *   display name: 'ReceiptId'
        */
-      kairoTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SafeguardingId'
+       *   display name: 'RepositoryAnchorId'
        */
-      safeguardingId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShinsuTsuu'
+       *   display name: 'RootCid'
        */
-      shinsuTsuu: $PropertyDef<'integer', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShoriStatus'
+       *   display name: 'SchemeEntryId'
        */
-      shoriStatus: $PropertyDef<'boolean', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +250,28 @@ export interface SafeguardingKiroku extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.SafeguardingKiroku';
+    rid: 'ri.Isic8510Receipt';
     status: 'ACTIVE';
-    titleProperty: 'safeguardingId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const SafeguardingKiroku = {
+export const Isic8510Receipt = {
   type: 'object',
-  apiName: 'SafeguardingKiroku',
+  apiName: 'Isic8510Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'safeguardingId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.SafeguardingKiroku',
+    rid: 'ri.Isic8510Receipt',
   },
-} satisfies SafeguardingKiroku & { internalDoNotUseMetadata: { rid: string } } as SafeguardingKiroku;
+} satisfies Isic8510Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic8510Receipt;

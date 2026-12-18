@@ -1,16 +1,43 @@
 {
   "actionTypes": {
-    "approve-shoukoku-kentei": {
-      "apiName": "approve-shoukoku-kentei",
-      "description": "Finalizes a jurisdictional compliance assessment, confirming the operator's licensing and ISIC 8510 classification alignment.",
-      "displayName": "Approve Jurisdiction Assessment",
+    "confirm-taxonomy-scheme": {
+      "apiName": "confirm-taxonomy-scheme",
+      "description": "Confirm ISIC-8510 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.",
+      "displayName": "Confirm Taxonomy Scheme",
       "operations": [
         {
-          "objectTypeApiName": "ShoukokuKenteiRecord",
+          "objectTypeApiName": "Isic8510SchemeEntry",
           "type": "createObject"
         }
       ],
       "parameters": {
+        "canonicalParentScheme": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalParentScheme",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "codebookDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CodebookDigest",
+          "required": true,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -91,57 +118,48 @@
             }
           }
         },
-        "goyouKyoka": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "GoyouKyoka",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "isicKubun": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "IsicKubun",
-          "required": true,
-          "typeClasses": []
-        },
-        "kenteiTimestamp": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "KenteiTimestamp",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
-        "kyokaBangou": {
+        "revisionLabel": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "KyokaBangou",
+          "displayName": "RevisionLabel",
+          "required": false,
+          "typeClasses": []
+        },
+        "schemeCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SchemeCode",
           "required": true,
           "typeClasses": []
         },
-        "shoukokuId": {
+        "schemeEntryId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ShoukokuId",
-          "required": true,
-          "typeClasses": []
-        },
-        "shoukokuKubun": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ShoukokuKubun",
+          "displayName": "SchemeEntryId",
           "required": true,
           "typeClasses": []
         },
@@ -164,20 +182,241 @@
           "typeClasses": []
         }
       },
-      "rid": "ri.action.approve-shoukoku-kentei",
+      "rid": "ri.action.confirm-taxonomy-scheme",
       "status": "ACTIVE"
     },
-    "finalize-shuzoku-promotion": {
-      "apiName": "finalize-shuzoku-promotion",
-      "description": "Completes the promotion decision for a student, verifying curriculum alignment and safeguarding review status before advancing grade.",
-      "displayName": "Finalize Student Promotion",
+    "record-crosswalk-edge": {
+      "apiName": "record-crosswalk-edge",
+      "description": "Record a verified crosswalk edge from ISIC-8510.",
+      "displayName": "Record Crosswalk Edge",
       "operations": [
         {
-          "objectTypeApiName": "ShoukokuShuzokuRecord",
+          "objectTypeApiName": "Isic8510CrosswalkEdge",
           "type": "createObject"
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "conceptNodeId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ConceptNodeId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "crosswalkEdgeId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CrosswalkEdgeId",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "mappingRelation": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "MappingRelation",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "targetConceptCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TargetConceptCode",
+          "required": true,
+          "typeClasses": []
+        },
+        "targetSchemeCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TargetSchemeCode",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.record-crosswalk-edge",
+      "status": "ACTIVE"
+    },
+    "register-concept-node": {
+      "apiName": "register-concept-node",
+      "description": "Deterministically register a ISIC-8510 concept node from the official codebook.",
+      "displayName": "Register Concept Node",
+      "operations": [
+        {
+          "objectTypeApiName": "Isic8510ConceptNode",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalLabel": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalLabel",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "classificationCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ClassificationCode",
+          "required": true,
+          "typeClasses": []
+        },
+        "conceptNodeId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ConceptNodeId",
+          "required": true,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -223,92 +462,83 @@
             }
           }
         },
-        "gakuseiId": {
+        "governanceStatus": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "GakuseiId",
+          "displayName": "GovernanceStatus",
           "required": true,
-          "typeClasses": []
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
         },
-        "genNenkyuu": {
+        "hierarchyDepth": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "GenNenkyuu",
+          "displayName": "HierarchyDepth",
           "required": true,
           "typeClasses": []
         },
-        "governanceStatus": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "goyouShoukoku": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "GoyouShoukoku",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "shoukokuNenkyuu": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "ShoukokuNenkyuu",
-          "required": true,
-          "typeClasses": []
-        },
-        "shuzokuId": {
+        "parentConceptCode": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ShuzokuId",
-          "required": true,
+          "displayName": "ParentConceptCode",
+          "required": false,
           "typeClasses": []
         },
-        "shuzokuTimestamp": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ShuzokuTimestamp",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "schemeEntryId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SchemeEntryId",
           "required": false,
           "typeClasses": []
         },
@@ -331,642 +561,115 @@
           "typeClasses": []
         }
       },
-      "rid": "ri.action.finalize-shuzoku-promotion",
-      "status": "ACTIVE"
-    },
-    "initiate-kyoukan-shinsa": {
-      "apiName": "initiate-kyoukan-shinsa",
-      "description": "Opens a background-check screening for a staff member, triggering qualification verification and safeguarding clearance workflows.",
-      "displayName": "Initiate Staff Background Check",
-      "operations": [
-        {
-          "objectTypeApiName": "KyoukanShinsaRecord",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "goyouStatus": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "GoyouStatus",
-          "required": false,
-          "typeClasses": []
-        },
-        "kibouShinsaTsuka": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "KibouShinsaTsuka",
-          "required": true,
-          "typeClasses": []
-        },
-        "kyoukanId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "KyoukanId",
-          "required": true,
-          "typeClasses": []
-        },
-        "kyoukanMei": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "KyoukanMei",
-          "required": true,
-          "typeClasses": []
-        },
-        "shikakuLevel": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ShikakuLevel",
-          "required": true,
-          "typeClasses": []
-        },
-        "shinsaTimestamp": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "ShinsaTimestamp",
-          "required": false,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.initiate-kyoukan-shinsa",
-      "status": "ACTIVE"
-    },
-    "register-gakusei-intake": {
-      "apiName": "register-gakusei-intake",
-      "description": "Creates a new student intake record, validates guardian consent, and links the student to the school operator profile.",
-      "displayName": "Register Student Intake",
-      "operations": [
-        {
-          "objectTypeApiName": "GakuseiIntakeRecord",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "gakuseiId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GakuseiId",
-          "required": true,
-          "typeClasses": []
-        },
-        "gakuseiKikaku": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GakuseiKikaku",
-          "required": true,
-          "typeClasses": []
-        },
-        "gakuseiMei": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GakuseiMei",
-          "required": true,
-          "typeClasses": []
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "hoigoDoushi": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "HoigoDoushi",
-          "required": true,
-          "typeClasses": []
-        },
-        "intakeTimestamp": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "IntakeTimestamp",
-          "required": false,
-          "typeClasses": []
-        },
-        "safeguardingId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SafeguardingId",
-          "required": false,
-          "typeClasses": []
-        },
-        "shuushokushaId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ShuushokushaId",
-          "required": false,
-          "typeClasses": []
-        },
-        "shuzokuId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ShuzokuId",
-          "required": false,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.register-gakusei-intake",
-      "status": "ACTIVE"
-    },
-    "resolve-safeguarding-kiroku": {
-      "apiName": "resolve-safeguarding-kiroku",
-      "description": "Marks a safeguarding incident or review as resolved, closing the compliance loop and updating the student's safeguarding status.",
-      "displayName": "Resolve Safeguarding Record",
-      "operations": [
-        {
-          "objectTypeApiName": "SafeguardingKiroku",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "gakuseiId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GakuseiId",
-          "required": true,
-          "typeClasses": []
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "jijouKubun": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "JijouKubun",
-          "required": true,
-          "typeClasses": []
-        },
-        "kairoTimestamp": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "KairoTimestamp",
-          "required": false,
-          "typeClasses": []
-        },
-        "safeguardingId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SafeguardingId",
-          "required": true,
-          "typeClasses": []
-        },
-        "shinsuTsuu": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "ShinsuTsuu",
-          "required": true,
-          "typeClasses": []
-        },
-        "shoriStatus": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "ShoriStatus",
-          "required": false,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.resolve-safeguarding-kiroku",
+      "rid": "ri.action.register-concept-node",
       "status": "ACTIVE"
     }
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "True only when a reviewed egress rule allowed external traffic (Green-Cross default is egress-off).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "VALIDATE_ONLY or VALIDATE_AND_EXECUTE.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Governance status label of the artifact.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 of the last VALIDATE_ONLY result.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "west-manifest gov/DomainGovernedArtifact (governance-core a209aca5): Governance shell carried by every governed artifact: digest of the last validation, execution mode, whether egress was permitted, and governance status. Replaces the per-repo DomainGovernedArtifact copies.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "True only when a reviewed egress rule allowed external traffic (Green-Cross default is egress-off).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "VALIDATE_ONLY or VALIDATE_AND_EXECUTE.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Governance status label of the artifact.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 of the last VALIDATE_ONLY result.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
-    "GakuseiIntakeRecord": {
+    "Isic8510ConceptNode": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -975,261 +678,91 @@
       },
       "linkTypes": [
         {
-          "apiName": "intakeRecords",
-          "cardinality": "MANY",
-          "displayName": "intakeRecords",
-          "linkTypeRid": "ri.GakuseiIntakeRecord.gakusei-intake-belongs-to-operator.SchoolOperatorProfile",
-          "objectTypeApiName": "SchoolOperatorProfile",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "intakeRecord",
+          "apiName": "schemeEntry",
           "cardinality": "ONE",
-          "displayName": "intakeRecord",
-          "foreignKeyPropertyApiName": "shuzokuId",
-          "linkTypeRid": "ri.ShoukokuShuzokuRecord.shuzoku-record-references-intake.GakuseiIntakeRecord",
-          "objectTypeApiName": "ShoukokuShuzokuRecord",
+          "displayName": "schemeEntry",
+          "foreignKeyPropertyApiName": "schemeEntryId",
+          "linkTypeRid": "ri.Isic8510SchemeEntry.scheme-to-concept-nodes.Isic8510ConceptNode",
+          "objectTypeApiName": "Isic8510SchemeEntry",
           "status": "ACTIVE"
         },
         {
-          "apiName": "intakeRecordRef5",
-          "cardinality": "ONE",
-          "displayName": "intakeRecordRef5",
-          "foreignKeyPropertyApiName": "safeguardingId",
-          "linkTypeRid": "ri.SafeguardingKiroku.safeguarding-record-references-intake.GakuseiIntakeRecord",
-          "objectTypeApiName": "SafeguardingKiroku",
-          "status": "ACTIVE"
-        }
-      ],
-      "objectType": {
-        "aliases": [],
-        "apiName": "GakuseiIntakeRecord",
-        "datasources": [],
-        "description": "A student enrollment record for a pre-primary or primary school, tracking admission eligibility, guardian consent, and jurisdictional compliance.",
-        "displayName": "Student Intake Record",
-        "icon": {
-          "color": "#2D72D2",
-          "name": "cube",
-          "type": "blueprint"
-        },
-        "pluralDisplayName": "",
-        "primaryKey": "gakuseiId",
-        "properties": {
-          "createdAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "CreatedAt",
-            "rid": "ri.GakuseiIntakeRecord.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "egressPermitted": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "EgressPermitted",
-            "rid": "ri.GakuseiIntakeRecord.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "executionMode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ExecutionMode",
-            "rid": "ri.GakuseiIntakeRecord.executionMode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "gakuseiId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GakuseiId",
-            "rid": "ri.GakuseiIntakeRecord.gakuseiId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "gakuseiKikaku": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GakuseiKikaku",
-            "rid": "ri.GakuseiIntakeRecord.gakuseiKikaku",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "gakuseiMei": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GakuseiMei",
-            "rid": "ri.GakuseiIntakeRecord.gakuseiMei",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "governanceStatus": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GovernanceStatus",
-            "rid": "ri.GakuseiIntakeRecord.governanceStatus",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "hoigoDoushi": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "HoigoDoushi",
-            "rid": "ri.GakuseiIntakeRecord.hoigoDoushi",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "intakeTimestamp": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "IntakeTimestamp",
-            "rid": "ri.GakuseiIntakeRecord.intakeTimestamp",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "safeguardingId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "SafeguardingId",
-            "rid": "ri.GakuseiIntakeRecord.safeguardingId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "shuushokushaId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ShuushokushaId",
-            "rid": "ri.GakuseiIntakeRecord.shuushokushaId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "shuzokuId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ShuzokuId",
-            "rid": "ri.GakuseiIntakeRecord.shuzokuId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "updatedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "UpdatedAt",
-            "rid": "ri.GakuseiIntakeRecord.updatedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "validationDigest": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ValidationDigest",
-            "rid": "ri.GakuseiIntakeRecord.validationDigest",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          }
-        },
-        "rid": "ri.GakuseiIntakeRecord",
-        "status": "ACTIVE",
-        "titleProperty": "gakuseiId"
-      },
-      "sharedPropertyTypeMapping": {}
-    },
-    "KyoukanShinsaRecord": {
-      "implementsInterfaces": [],
-      "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
-          "actionTypes": {},
-          "links": {},
-          "properties": {},
-          "propertiesV2": {}
-        }
-      },
-      "linkTypes": [
-        {
-          "apiName": "shinsaRecords",
+          "apiName": "crosswalkEdges",
           "cardinality": "MANY",
-          "displayName": "shinsaRecords",
-          "linkTypeRid": "ri.KyoukanShinsaRecord.kyoukan-shinsa-belongs-to-operator.SchoolOperatorProfile",
-          "objectTypeApiName": "SchoolOperatorProfile",
+          "displayName": "crosswalkEdges",
+          "linkTypeRid": "ri.Isic8510ConceptNode.concept-to-crosswalk-edges.Isic8510CrosswalkEdge",
+          "objectTypeApiName": "Isic8510CrosswalkEdge",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "KyoukanShinsaRecord",
+        "apiName": "Isic8510ConceptNode",
         "datasources": [],
-        "description": "A background-check screening record for school staff, covering qualification verification, criminal-history screening, and safeguarding clearance.",
-        "displayName": "Staff Background-Check Screening",
+        "description": "Deterministic classification node implementing oac.SangyoKeizaiBunrui.",
+        "displayName": "ISIC-8510 Concept Node",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "kyoukanId",
+        "primaryKey": "conceptNodeId",
         "properties": {
+          "canonicalLabel": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalLabel",
+            "rid": "ri.Isic8510ConceptNode.canonicalLabel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Isic8510ConceptNode.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "classificationCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ClassificationCode",
+            "rid": "ri.Isic8510ConceptNode.classificationCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "conceptNodeId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ConceptNodeId",
+            "rid": "ri.Isic8510ConceptNode.conceptNodeId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
-            "rid": "ri.KyoukanShinsaRecord.createdAt",
+            "rid": "ri.Isic8510ConceptNode.createdAt",
             "status": {
               "type": "active"
             },
@@ -1241,7 +774,7 @@
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
-            "rid": "ri.KyoukanShinsaRecord.egressPermitted",
+            "rid": "ri.Isic8510ConceptNode.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -1253,7 +786,7 @@
               "type": "string"
             },
             "displayName": "ExecutionMode",
-            "rid": "ri.KyoukanShinsaRecord.executionMode",
+            "rid": "ri.Isic8510ConceptNode.executionMode",
             "status": {
               "type": "active"
             },
@@ -1265,264 +798,67 @@
               "type": "string"
             },
             "displayName": "GovernanceStatus",
-            "rid": "ri.KyoukanShinsaRecord.governanceStatus",
+            "rid": "ri.Isic8510ConceptNode.governanceStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "goyouStatus": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "GoyouStatus",
-            "rid": "ri.KyoukanShinsaRecord.goyouStatus",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "kibouShinsaTsuka": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "KibouShinsaTsuka",
-            "rid": "ri.KyoukanShinsaRecord.kibouShinsaTsuka",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "kyoukanId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "KyoukanId",
-            "rid": "ri.KyoukanShinsaRecord.kyoukanId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "kyoukanMei": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "KyoukanMei",
-            "rid": "ri.KyoukanShinsaRecord.kyoukanMei",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "shikakuLevel": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ShikakuLevel",
-            "rid": "ri.KyoukanShinsaRecord.shikakuLevel",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "shinsaTimestamp": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "ShinsaTimestamp",
-            "rid": "ri.KyoukanShinsaRecord.shinsaTimestamp",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "updatedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "UpdatedAt",
-            "rid": "ri.KyoukanShinsaRecord.updatedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "validationDigest": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ValidationDigest",
-            "rid": "ri.KyoukanShinsaRecord.validationDigest",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          }
-        },
-        "rid": "ri.KyoukanShinsaRecord",
-        "status": "ACTIVE",
-        "titleProperty": "kyoukanId"
-      },
-      "sharedPropertyTypeMapping": {}
-    },
-    "SafeguardingKiroku": {
-      "implementsInterfaces": [],
-      "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
-          "actionTypes": {},
-          "links": {},
-          "properties": {},
-          "propertiesV2": {}
-        }
-      },
-      "linkTypes": [
-        {
-          "apiName": "safeguardingRecords",
-          "cardinality": "MANY",
-          "displayName": "safeguardingRecords",
-          "linkTypeRid": "ri.SafeguardingKiroku.safeguarding-record-references-intake.GakuseiIntakeRecord",
-          "objectTypeApiName": "GakuseiIntakeRecord",
-          "status": "ACTIVE"
-        }
-      ],
-      "objectType": {
-        "aliases": [],
-        "apiName": "SafeguardingKiroku",
-        "datasources": [],
-        "description": "A safeguarding incident or review record ensuring child protection compliance across the school's operations.",
-        "displayName": "Safeguarding Record",
-        "icon": {
-          "color": "#2D72D2",
-          "name": "cube",
-          "type": "blueprint"
-        },
-        "pluralDisplayName": "",
-        "primaryKey": "safeguardingId",
-        "properties": {
-          "createdAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "CreatedAt",
-            "rid": "ri.SafeguardingKiroku.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "egressPermitted": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "EgressPermitted",
-            "rid": "ri.SafeguardingKiroku.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "executionMode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ExecutionMode",
-            "rid": "ri.SafeguardingKiroku.executionMode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "gakuseiId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GakuseiId",
-            "rid": "ri.SafeguardingKiroku.gakuseiId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "governanceStatus": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GovernanceStatus",
-            "rid": "ri.SafeguardingKiroku.governanceStatus",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "jijouKubun": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "JijouKubun",
-            "rid": "ri.SafeguardingKiroku.jijouKubun",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "kairoTimestamp": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "KairoTimestamp",
-            "rid": "ri.SafeguardingKiroku.kairoTimestamp",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "safeguardingId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "SafeguardingId",
-            "rid": "ri.SafeguardingKiroku.safeguardingId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "shinsuTsuu": {
+          "hierarchyDepth": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "ShinsuTsuu",
-            "rid": "ri.SafeguardingKiroku.shinsuTsuu",
+            "displayName": "HierarchyDepth",
+            "rid": "ri.Isic8510ConceptNode.hierarchyDepth",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "shoriStatus": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "ShoriStatus",
-            "rid": "ri.SafeguardingKiroku.shoriStatus",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Isic8510ConceptNode.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "parentConceptCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ParentConceptCode",
+            "rid": "ri.Isic8510ConceptNode.parentConceptCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Isic8510ConceptNode.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "schemeEntryId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SchemeEntryId",
+            "rid": "ri.Isic8510ConceptNode.schemeEntryId",
             "status": {
               "type": "active"
             },
@@ -1534,7 +870,7 @@
               "type": "timestamp"
             },
             "displayName": "UpdatedAt",
-            "rid": "ri.SafeguardingKiroku.updatedAt",
+            "rid": "ri.Isic8510ConceptNode.updatedAt",
             "status": {
               "type": "active"
             },
@@ -1546,7 +882,7 @@
               "type": "string"
             },
             "displayName": "ValidationDigest",
-            "rid": "ri.SafeguardingKiroku.validationDigest",
+            "rid": "ri.Isic8510ConceptNode.validationDigest",
             "status": {
               "type": "active"
             },
@@ -1554,16 +890,16 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.SafeguardingKiroku",
+        "rid": "ri.Isic8510ConceptNode",
         "status": "ACTIVE",
-        "titleProperty": "safeguardingId"
+        "titleProperty": "conceptNodeId"
       },
       "sharedPropertyTypeMapping": {}
     },
-    "SchoolOperatorProfile": {
+    "Isic8510CrosswalkEdge": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1572,53 +908,71 @@
       },
       "linkTypes": [
         {
-          "apiName": "operatorProfile",
+          "apiName": "sourceConcept",
           "cardinality": "ONE",
-          "displayName": "operatorProfile",
-          "foreignKeyPropertyApiName": "gakuseiId",
-          "linkTypeRid": "ri.GakuseiIntakeRecord.gakusei-intake-belongs-to-operator.SchoolOperatorProfile",
-          "objectTypeApiName": "GakuseiIntakeRecord",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "operatorProfileRef2",
-          "cardinality": "ONE",
-          "displayName": "operatorProfileRef2",
-          "foreignKeyPropertyApiName": "kyoukanId",
-          "linkTypeRid": "ri.KyoukanShinsaRecord.kyoukan-shinsa-belongs-to-operator.SchoolOperatorProfile",
-          "objectTypeApiName": "KyoukanShinsaRecord",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "operatorProfileRef3",
-          "cardinality": "ONE",
-          "displayName": "operatorProfileRef3",
-          "foreignKeyPropertyApiName": "shoukokuId",
-          "linkTypeRid": "ri.ShoukokuKenteiRecord.shoukoku-kentei-governs-operator.SchoolOperatorProfile",
-          "objectTypeApiName": "ShoukokuKenteiRecord",
+          "displayName": "sourceConcept",
+          "foreignKeyPropertyApiName": "conceptNodeId",
+          "linkTypeRid": "ri.Isic8510ConceptNode.concept-to-crosswalk-edges.Isic8510CrosswalkEdge",
+          "objectTypeApiName": "Isic8510ConceptNode",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "SchoolOperatorProfile",
+        "apiName": "Isic8510CrosswalkEdge",
         "datasources": [],
-        "description": "The licensed school operator entity that governs intake, screening, promotion, and safeguarding workflows under ISIC 8510.",
-        "displayName": "School Operator Profile",
+        "description": "Deterministic typed crosswalk link connecting ISIC-8510 concepts to external registries.",
+        "displayName": "ISIC-8510 Crosswalk Edge",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "operatorId",
+        "primaryKey": "crosswalkEdgeId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Isic8510CrosswalkEdge.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "conceptNodeId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ConceptNodeId",
+            "rid": "ri.Isic8510CrosswalkEdge.conceptNodeId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
-            "rid": "ri.SchoolOperatorProfile.createdAt",
+            "rid": "ri.Isic8510CrosswalkEdge.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "crosswalkEdgeId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CrosswalkEdgeId",
+            "rid": "ri.Isic8510CrosswalkEdge.crosswalkEdgeId",
             "status": {
               "type": "active"
             },
@@ -1630,7 +984,7 @@
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
-            "rid": "ri.SchoolOperatorProfile.egressPermitted",
+            "rid": "ri.Isic8510CrosswalkEdge.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -1642,19 +996,7 @@
               "type": "string"
             },
             "displayName": "ExecutionMode",
-            "rid": "ri.SchoolOperatorProfile.executionMode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "gakuseiId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GakuseiId",
-            "rid": "ri.SchoolOperatorProfile.gakuseiId",
+            "rid": "ri.Isic8510CrosswalkEdge.executionMode",
             "status": {
               "type": "active"
             },
@@ -1666,91 +1008,67 @@
               "type": "string"
             },
             "displayName": "GovernanceStatus",
-            "rid": "ri.SchoolOperatorProfile.governanceStatus",
+            "rid": "ri.Isic8510CrosswalkEdge.governanceStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isicKubun": {
+          "mappingRelation": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "IsicKubun",
-            "rid": "ri.SchoolOperatorProfile.isicKubun",
+            "displayName": "MappingRelation",
+            "rid": "ri.Isic8510CrosswalkEdge.mappingRelation",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "katsudouStatus": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "KatsudouStatus",
-            "rid": "ri.SchoolOperatorProfile.katsudouStatus",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "kyoukanId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "KyoukanId",
-            "rid": "ri.SchoolOperatorProfile.kyoukanId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Isic8510CrosswalkEdge.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "operatorId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "OperatorId",
-            "rid": "ri.SchoolOperatorProfile.operatorId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Isic8510CrosswalkEdge.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "operatorMei": {
+          "targetConceptCode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "OperatorMei",
-            "rid": "ri.SchoolOperatorProfile.operatorMei",
+            "displayName": "TargetConceptCode",
+            "rid": "ri.Isic8510CrosswalkEdge.targetConceptCode",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "shoukokuId": {
+          "targetSchemeCode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ShoukokuId",
-            "rid": "ri.SchoolOperatorProfile.shoukokuId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "tourokuTimestamp": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "TourokuTimestamp",
-            "rid": "ri.SchoolOperatorProfile.tourokuTimestamp",
+            "displayName": "TargetSchemeCode",
+            "rid": "ri.Isic8510CrosswalkEdge.targetSchemeCode",
             "status": {
               "type": "active"
             },
@@ -1762,7 +1080,7 @@
               "type": "timestamp"
             },
             "displayName": "UpdatedAt",
-            "rid": "ri.SchoolOperatorProfile.updatedAt",
+            "rid": "ri.Isic8510CrosswalkEdge.updatedAt",
             "status": {
               "type": "active"
             },
@@ -1774,7 +1092,7 @@
               "type": "string"
             },
             "displayName": "ValidationDigest",
-            "rid": "ri.SchoolOperatorProfile.validationDigest",
+            "rid": "ri.Isic8510CrosswalkEdge.validationDigest",
             "status": {
               "type": "active"
             },
@@ -1782,16 +1100,16 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.SchoolOperatorProfile",
+        "rid": "ri.Isic8510CrosswalkEdge",
         "status": "ACTIVE",
-        "titleProperty": "operatorId"
+        "titleProperty": "crosswalkEdgeId"
       },
       "sharedPropertyTypeMapping": {}
     },
-    "ShoukokuKenteiRecord": {
+    "Isic8510Receipt": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1800,34 +1118,306 @@
       },
       "linkTypes": [
         {
-          "apiName": "kenteiRecords",
+          "apiName": "schemeEntry",
+          "cardinality": "ONE",
+          "displayName": "schemeEntry",
+          "foreignKeyPropertyApiName": "schemeEntryId",
+          "linkTypeRid": "ri.Isic8510SchemeEntry.scheme-to-receipts.Isic8510Receipt",
+          "objectTypeApiName": "Isic8510SchemeEntry",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "Isic8510Receipt",
+        "datasources": [],
+        "description": "Content-addressed CARv2 / B2 persistence receipt for ISIC-8510.",
+        "displayName": "ISIC-8510 Yataverse Receipt",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "receiptId",
+        "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Isic8510Receipt.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.Isic8510Receipt.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.Isic8510Receipt.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.Isic8510Receipt.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.Isic8510Receipt.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Isic8510Receipt.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "receiptId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ReceiptId",
+            "rid": "ri.Isic8510Receipt.receiptId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Isic8510Receipt.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "rootCid": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RootCid",
+            "rid": "ri.Isic8510Receipt.rootCid",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "schemeEntryId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SchemeEntryId",
+            "rid": "ri.Isic8510Receipt.schemeEntryId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "storageBackend": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "StorageBackend",
+            "rid": "ri.Isic8510Receipt.storageBackend",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.Isic8510Receipt.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.Isic8510Receipt.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verifiedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "VerifiedAt",
+            "rid": "ri.Isic8510Receipt.verifiedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.Isic8510Receipt",
+        "status": "ACTIVE",
+        "titleProperty": "receiptId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "Isic8510SchemeEntry": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "gov.DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "conceptNodes",
           "cardinality": "MANY",
-          "displayName": "kenteiRecords",
-          "linkTypeRid": "ri.ShoukokuKenteiRecord.shoukoku-kentei-governs-operator.SchoolOperatorProfile",
-          "objectTypeApiName": "SchoolOperatorProfile",
+          "displayName": "conceptNodes",
+          "linkTypeRid": "ri.Isic8510SchemeEntry.scheme-to-concept-nodes.Isic8510ConceptNode",
+          "objectTypeApiName": "Isic8510ConceptNode",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "persistenceReceipts",
+          "cardinality": "MANY",
+          "displayName": "persistenceReceipts",
+          "linkTypeRid": "ri.Isic8510SchemeEntry.scheme-to-receipts.Isic8510Receipt",
+          "objectTypeApiName": "Isic8510Receipt",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.isic8510-to-repository-anchor.Isic8510SchemeEntry",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalScheme",
+          "cardinality": "ONE",
+          "displayName": "canonicalScheme",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.BunruiTaikeiScheme.isic8510-to-canonical-parent.Isic8510SchemeEntry",
+          "objectTypeApiName": "oac.BunruiTaikeiScheme",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "ShoukokuKenteiRecord",
+        "apiName": "Isic8510SchemeEntry",
         "datasources": [],
-        "description": "A jurisdictional compliance assessment for a school operator, verifying licensing, regulatory standing, and ISIC 8510 classification alignment.",
-        "displayName": "Jurisdiction Assessment Record",
+        "description": "Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (ISIC-8510).",
+        "displayName": "ISIC-8510 Scheme Entry",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "shoukokuId",
+        "primaryKey": "schemeEntryId",
         "properties": {
+          "canonicalParentScheme": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalParentScheme",
+            "rid": "ri.Isic8510SchemeEntry.canonicalParentScheme",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Isic8510SchemeEntry.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "codebookDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CodebookDigest",
+            "rid": "ri.Isic8510SchemeEntry.codebookDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
-            "rid": "ri.ShoukokuKenteiRecord.createdAt",
+            "rid": "ri.Isic8510SchemeEntry.createdAt",
             "status": {
               "type": "active"
             },
@@ -1839,7 +1429,7 @@
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
-            "rid": "ri.ShoukokuKenteiRecord.egressPermitted",
+            "rid": "ri.Isic8510SchemeEntry.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -1851,7 +1441,7 @@
               "type": "string"
             },
             "displayName": "ExecutionMode",
-            "rid": "ri.ShoukokuKenteiRecord.executionMode",
+            "rid": "ri.Isic8510SchemeEntry.executionMode",
             "status": {
               "type": "active"
             },
@@ -1863,79 +1453,67 @@
               "type": "string"
             },
             "displayName": "GovernanceStatus",
-            "rid": "ri.ShoukokuKenteiRecord.governanceStatus",
+            "rid": "ri.Isic8510SchemeEntry.governanceStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "goyouKyoka": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "GoyouKyoka",
-            "rid": "ri.ShoukokuKenteiRecord.goyouKyoka",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "isicKubun": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "IsicKubun",
-            "rid": "ri.ShoukokuKenteiRecord.isicKubun",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Isic8510SchemeEntry.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "kenteiTimestamp": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "KenteiTimestamp",
-            "rid": "ri.ShoukokuKenteiRecord.kenteiTimestamp",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "kyokaBangou": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "KyokaBangou",
-            "rid": "ri.ShoukokuKenteiRecord.kyokaBangou",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Isic8510SchemeEntry.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "shoukokuId": {
+          "revisionLabel": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ShoukokuId",
-            "rid": "ri.ShoukokuKenteiRecord.shoukokuId",
+            "displayName": "RevisionLabel",
+            "rid": "ri.Isic8510SchemeEntry.revisionLabel",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "shoukokuKubun": {
+          "schemeCode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ShoukokuKubun",
-            "rid": "ri.ShoukokuKenteiRecord.shoukokuKubun",
+            "displayName": "SchemeCode",
+            "rid": "ri.Isic8510SchemeEntry.schemeCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "schemeEntryId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SchemeEntryId",
+            "rid": "ri.Isic8510SchemeEntry.schemeEntryId",
             "status": {
               "type": "active"
             },
@@ -1947,7 +1525,7 @@
               "type": "timestamp"
             },
             "displayName": "UpdatedAt",
-            "rid": "ri.ShoukokuKenteiRecord.updatedAt",
+            "rid": "ri.Isic8510SchemeEntry.updatedAt",
             "status": {
               "type": "active"
             },
@@ -1959,7 +1537,7 @@
               "type": "string"
             },
             "displayName": "ValidationDigest",
-            "rid": "ri.ShoukokuKenteiRecord.validationDigest",
+            "rid": "ri.Isic8510SchemeEntry.validationDigest",
             "status": {
               "type": "active"
             },
@@ -1967,184 +1545,68 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.ShoukokuKenteiRecord",
+        "rid": "ri.Isic8510SchemeEntry",
         "status": "ACTIVE",
-        "titleProperty": "shoukokuId"
+        "titleProperty": "schemeEntryId"
       },
       "sharedPropertyTypeMapping": {}
     },
-    "ShoukokuShuzokuRecord": {
+    "gov.RepositoryAnchor": {
       "implementsInterfaces": [],
-      "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
-          "actionTypes": {},
-          "links": {},
-          "properties": {},
-          "propertiesV2": {}
-        }
-      },
+      "implementsInterfaces2": {},
       "linkTypes": [
         {
-          "apiName": "shuzokuRecords",
+          "apiName": "isic8510GovernedRecords",
           "cardinality": "MANY",
-          "displayName": "shuzokuRecords",
-          "linkTypeRid": "ri.ShoukokuShuzokuRecord.shuzoku-record-references-intake.GakuseiIntakeRecord",
-          "objectTypeApiName": "GakuseiIntakeRecord",
+          "displayName": "isic8510GovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.isic8510-to-repository-anchor.Isic8510SchemeEntry",
+          "objectTypeApiName": "Isic8510SchemeEntry",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "ShoukokuShuzokuRecord",
+        "apiName": "gov.RepositoryAnchor",
         "datasources": [],
-        "description": "A student promotion record tracking grade advancement decisions, curriculum alignment, and safeguarding review completion.",
-        "displayName": "Promotion Finalization Record",
+        "displayName": "Repository Anchor",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "shuzokuId",
+        "primaryKey": "repoId",
         "properties": {
-          "createdAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "CreatedAt",
-            "rid": "ri.ShoukokuShuzokuRecord.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "egressPermitted": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "EgressPermitted",
-            "rid": "ri.ShoukokuShuzokuRecord.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "executionMode": {
+          "org": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ExecutionMode",
-            "rid": "ri.ShoukokuShuzokuRecord.executionMode",
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "gakuseiId": {
+          "repoId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "GakuseiId",
-            "rid": "ri.ShoukokuShuzokuRecord.gakuseiId",
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "genNenkyuu": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "GenNenkyuu",
-            "rid": "ri.ShoukokuShuzokuRecord.genNenkyuu",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "governanceStatus": {
+          "verificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "GovernanceStatus",
-            "rid": "ri.ShoukokuShuzokuRecord.governanceStatus",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "goyouShoukoku": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "GoyouShoukoku",
-            "rid": "ri.ShoukokuShuzokuRecord.goyouShoukoku",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "shoukokuNenkyuu": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "ShoukokuNenkyuu",
-            "rid": "ri.ShoukokuShuzokuRecord.shoukokuNenkyuu",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "shuzokuId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ShuzokuId",
-            "rid": "ri.ShoukokuShuzokuRecord.shuzokuId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "shuzokuTimestamp": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "ShuzokuTimestamp",
-            "rid": "ri.ShoukokuShuzokuRecord.shuzokuTimestamp",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "updatedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "UpdatedAt",
-            "rid": "ri.ShoukokuShuzokuRecord.updatedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "validationDigest": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ValidationDigest",
-            "rid": "ri.ShoukokuShuzokuRecord.validationDigest",
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
             "status": {
               "type": "active"
             },
@@ -2152,59 +1614,112 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.ShoukokuShuzokuRecord",
+        "rid": "ri.gov.RepositoryAnchor",
         "status": "ACTIVE",
-        "titleProperty": "shuzokuId"
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.BunruiTaikeiScheme": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "isic8510SchemeItems",
+          "cardinality": "MANY",
+          "displayName": "isic8510SchemeItems",
+          "linkTypeRid": "ri.oac.BunruiTaikeiScheme.isic8510-to-canonical-parent.Isic8510SchemeEntry",
+          "objectTypeApiName": "Isic8510SchemeEntry",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.BunruiTaikeiScheme",
+        "datasources": [],
+        "displayName": "Bunrui Taikei Scheme",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "schemeId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.BunruiTaikeiScheme.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "schemeId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.BunruiTaikeiScheme.schemeId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.BunruiTaikeiScheme",
+        "status": "ACTIVE",
+        "titleProperty": "schemeId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiCloudItonamiIsic8510",
-    "description": "Ontology for ISIC Rev.5 8510 — pre-primary and primary education school operations covering student intake, jurisdiction assessment, staff screening, promotion finalization, and safeguarding records.",
-    "displayName": "Pre-primary & Primary Education Actor",
+    "description": "ISIC-8510: cloud-itonami-isic-8510",
+    "displayName": "ISIC-8510 Canonical Taxonomy",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-851-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "True only when a reviewed egress rule allowed external traffic (Green-Cross default is egress-off).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "VALIDATE_ONLY or VALIDATE_AND_EXECUTE.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Governance status label of the artifact.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 of the last VALIDATE_ONLY result.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

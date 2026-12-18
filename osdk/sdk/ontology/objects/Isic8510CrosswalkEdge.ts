@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SchoolOperatorProfile } from './SchoolOperatorProfile.js';
+import type { Isic8510ConceptNode } from './Isic8510ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,32 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ShoukokuKenteiRecord {
+export namespace Isic8510CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'goyouKyoka'
-    | 'isicKubun'
-    | 'kenteiTimestamp'
-    | 'kyokaBangou'
-    | 'shoukokuId'
-    | 'shoukokuKubun'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly kenteiRecords: SchoolOperatorProfile.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic8510ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -62,39 +82,33 @@ export namespace ShoukokuKenteiRecord {
     /**
      *   property status: active
      *
-     *   display name: 'GoyouKyoka'
+     *   display name: 'MappingRelation'
      */
-    readonly goyouKyoka: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsicKubun'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isicKubun: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'KenteiTimestamp'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly kenteiTimestamp: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'KyokaBangou'
+     *   display name: 'TargetConceptCode'
      */
-    readonly kyokaBangou: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShoukokuId'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly shoukokuId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'ShoukokuKubun'
-     */
-    readonly shoukokuKubun: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace ShoukokuKenteiRecord {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ShoukokuKenteiRecord, ShoukokuKenteiRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic8510CrosswalkEdge, Isic8510CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ShoukokuKenteiRecord.Props = keyof ShoukokuKenteiRecord.Props,
-  > = $Osdk.Instance<ShoukokuKenteiRecord, OPTIONS, K>;
+    K extends keyof Isic8510CrosswalkEdge.Props = keyof Isic8510CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic8510CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ShoukokuKenteiRecord.Props = keyof ShoukokuKenteiRecord.Props,
+    K extends keyof Isic8510CrosswalkEdge.Props = keyof Isic8510CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ShoukokuKenteiRecord extends $ObjectTypeDefinition {
+export interface Isic8510CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ShoukokuKenteiRecord';
-  primaryKeyApiName: 'shoukokuId';
+  apiName: 'Isic8510CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ShoukokuKenteiRecord.ObjectSet;
-    props: ShoukokuKenteiRecord.Props;
-    linksType: ShoukokuKenteiRecord.Links;
-    strictProps: ShoukokuKenteiRecord.StrictProps;
-    requiredProps: 'shoukokuId';
-    apiName: 'ShoukokuKenteiRecord';
-    description: 'A jurisdictional compliance assessment for a school operator, verifying licensing, regulatory standing, and ISIC 8510 classification alignment.';
-    displayName: 'Jurisdiction Assessment Record';
+    objectSet: Isic8510CrosswalkEdge.ObjectSet;
+    props: Isic8510CrosswalkEdge.Props;
+    linksType: Isic8510CrosswalkEdge.Links;
+    strictProps: Isic8510CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic8510CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-8510 concepts to external registries.';
+    displayName: 'ISIC-8510 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,24 +160,42 @@ export interface ShoukokuKenteiRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      kenteiRecords: $ObjectMetadata.Link<SchoolOperatorProfile, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic8510ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'shoukokuId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,39 +217,33 @@ export interface ShoukokuKenteiRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GoyouKyoka'
+       *   display name: 'MappingRelation'
        */
-      goyouKyoka: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsicKubun'
+       *   display name: 'OntologyVerificationState'
        */
-      isicKubun: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'KenteiTimestamp'
+       *   display name: 'RepositoryAnchorId'
        */
-      kenteiTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'KyokaBangou'
+       *   display name: 'TargetConceptCode'
        */
-      kyokaBangou: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShoukokuId'
+       *   display name: 'TargetSchemeCode'
        */
-      shoukokuId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ShoukokuKubun'
-       */
-      shoukokuKubun: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface ShoukokuKenteiRecord extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ShoukokuKenteiRecord';
+    rid: 'ri.Isic8510CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'shoukokuId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ShoukokuKenteiRecord = {
+export const Isic8510CrosswalkEdge = {
   type: 'object',
-  apiName: 'ShoukokuKenteiRecord',
+  apiName: 'Isic8510CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'shoukokuId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ShoukokuKenteiRecord',
+    rid: 'ri.Isic8510CrosswalkEdge',
   },
-} satisfies ShoukokuKenteiRecord & { internalDoNotUseMetadata: { rid: string } } as ShoukokuKenteiRecord;
+} satisfies Isic8510CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic8510CrosswalkEdge;
